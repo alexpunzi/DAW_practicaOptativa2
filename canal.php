@@ -1,5 +1,7 @@
 <?php
 
+require_once 'includes/bootstrap.php';
+
 $dom = new DOMDocument('1.0', 'UTF-8');
 $dom->formatOutput = true;
 
@@ -17,6 +19,22 @@ $channel->appendChild($title);
 $description = $dom->createElement('description');
 $description->appendChild($dom->createTextNode('Últimos anuncios publicados'));
 $channel->appendChild($description);
+
+$link = $dom->createElement('link');
+$link->appendChild($dom->createTextNode('http://localhost/DAW_practicaOptativa2/index.php'));
+$channel->appendChild($link);
+
+$anuncios = obtenerUltimosAnuncios(5);
+foreach ($anuncios as $anuncio) {
+
+    $item = $dom->createElement('item');
+    $channel->appendChild($item);
+
+    $title = $dom->createElement('title');
+    $title->appendChild($dom->createTextNode($anuncio['titulo']));
+    $item->appendChild($title);
+
+}
 
 header('Content-Type: application/xml; charset=utf-8');
 echo $dom->saveXML();
