@@ -21,6 +21,9 @@ SET time_zone = "+00:00";
 -- Database: `pibd`
 --
 
+CREATE DATABASE IF NOT EXISTS `pibd` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `pibd`;
+
 -- --------------------------------------------------------
 
 --
@@ -470,3 +473,14 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+-- --------------------------------------------------------
+--
+-- Usuario de MySQL con el que la aplicación se conecta a pibd
+-- (mismos datos que en datos/config.ini)
+--
+
+CREATE USER IF NOT EXISTS 'wwwdata'@'localhost' IDENTIFIED BY 'abc';
+ALTER USER 'wwwdata'@'localhost' IDENTIFIED BY 'abc';
+GRANT SELECT, INSERT, UPDATE, DELETE ON pibd.* TO 'wwwdata'@'localhost';
+FLUSH PRIVILEGES;
