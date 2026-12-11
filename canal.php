@@ -1,0 +1,22 @@
+<?php
+
+$dom = new DOMDocument('1.0', 'UTF-8');
+$dom->formatOutput = true;
+
+$rss = $dom->createElement('rss');
+$rss->setAttribute('version', '2.0');
+$dom->appendChild($rss);
+
+$channel = $dom->createElement('channel');
+$rss->appendChild($channel);
+
+$title = $dom->createElement('title');
+$title->appendChild($dom->createTextNode('PI - Pisos e Inmuebles'));
+$channel->appendChild($title);
+
+$description = $dom->createElement('description');
+$description->appendChild($dom->createTextNode('Últimos anuncios publicados'));
+$channel->appendChild($description);
+
+header('Content-Type: application/xml; charset=utf-8');
+echo $dom->saveXML();
