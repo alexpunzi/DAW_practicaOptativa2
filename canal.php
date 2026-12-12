@@ -16,6 +16,22 @@ if ($formato == 'atom') {
     $title->appendChild($dom->createTextNode('PI - Pisos e Inmuebles'));
     $feed->appendChild($title);
 
+    $id = $dom->createElement('id');
+    $id->appendChild($dom->createTextNode('http://localhost/DAW_practicaOptativa2/index.php'));
+    $feed->appendChild($id);
+
+    $author = $dom->createElement('author');
+    $feed->appendChild($author);
+
+    $name = $dom->createElement('name');
+    $name->appendChild($dom->createTextNode('PI - Pisos e Inmuebles'));
+    $author->appendChild($name);
+
+    $link = $dom->createElement('link');
+    $link->setAttribute('rel', 'self');
+    $link->setAttribute('href', 'http://localhost/DAW_practicaOptativa2/canal.php?formato=atom');
+    $feed->appendChild($link);
+
     header('Content-Type: application/xml; charset=utf-8');
     echo $dom->saveXML();
     exit;
