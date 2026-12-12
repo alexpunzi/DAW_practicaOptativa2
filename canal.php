@@ -2,6 +2,26 @@
 
 require_once 'includes/bootstrap.php';
 
+$formato = $_GET['formato'] ?? 'rss';
+
+if ($formato == 'atom') {
+
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $dom->formatOutput = true;
+
+    $feed = $dom->createElementNS('http://www.w3.org/2005/Atom', 'feed');
+    $dom->appendChild($feed);
+
+    $title = $dom->createElement('title');
+    $title->appendChild($dom->createTextNode('PI - Pisos e Inmuebles'));
+    $feed->appendChild($title);
+
+    header('Content-Type: application/xml; charset=utf-8');
+    echo $dom->saveXML();
+    exit;
+
+}
+
 $dom = new DOMDocument('1.0', 'UTF-8');
 $dom->formatOutput = true;
 
