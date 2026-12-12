@@ -480,7 +480,8 @@ COMMIT;
 -- (mismos datos que en datos/config.ini)
 --
 
-CREATE USER IF NOT EXISTS 'wwwdata'@'localhost' IDENTIFIED BY 'abc';
-ALTER USER 'wwwdata'@'localhost' IDENTIFIED BY 'abc';
+FLUSH PRIVILEGES;
+DROP USER IF EXISTS 'wwwdata'@'localhost';
+CREATE USER 'wwwdata'@'localhost' IDENTIFIED BY 'abc';
 GRANT SELECT, INSERT, UPDATE, DELETE ON pibd.* TO 'wwwdata'@'localhost';
 FLUSH PRIVILEGES;

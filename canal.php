@@ -34,6 +34,23 @@ foreach ($anuncios as $anuncio) {
     $title->appendChild($dom->createTextNode($anuncio['titulo']));
     $item->appendChild($title);
 
+    $link = $dom->createElement('link');
+    $urlAnuncio = 'http://localhost/DAW_practicaOptativa2/anuncio.php?id=' . $anuncio['id'];
+    $link->appendChild($dom->createTextNode($urlAnuncio));
+    $item->appendChild($link);
+
+    $description = $dom->createElement('description');
+    $description->appendChild($dom->createTextNode($anuncio['descripcion']));
+    $item->appendChild($description);
+
+    $guid = $dom->createElement('guid');
+    $guid->appendChild($dom->createTextNode($urlAnuncio));
+    $item->appendChild($guid);
+
+    $pubDate = $dom->createElement('pubDate');
+    $pubDate->appendChild($dom->createTextNode(date(DATE_RSS, strtotime($anuncio['fecha']))));
+    $item->appendChild($pubDate);
+
 }
 
 header('Content-Type: application/xml; charset=utf-8');
